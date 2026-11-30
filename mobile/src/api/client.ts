@@ -12,7 +12,11 @@ import { descargarArchivo } from "../platform";
  */
 function resolverApiUrl(): string {
   const fija = process.env.EXPO_PUBLIC_API_URL?.trim();
-  if (fija && fija !== "auto") return fija;
+  if (fija && fija !== "auto") {
+    // Acepta la dirección de la API con o sin «/api» al final (https://junto-api.onrender.com o …/api).
+    const base = fija.replace(/\/+$/, "");
+    return base.endsWith("/api") ? base : `${base}/api`;
+  }
   if (Platform.OS === "web") return typeof window !== "undefined" ? `${window.location.origin}/api` : "http://localhost:3000/api";
   // Servidor de desarrollo desde el que Expo Go bajó la app: "192.168.1.5:8081" o "abc-8081.exp.direct".
   const servidor = Constants.expoConfig?.hostUri ?? (Constants as any).expoGoConfig?.debuggerHost;
