@@ -52,6 +52,14 @@ export async function protegerGerencia(adminPassword: string) {
   return cambiadas;
 }
 
+/** Recuperación de la gerencia: pone ADMIN_PASSWORD en las cuentas de administrador activas y cierra sus sesiones. */
+export async function forzarPasswordGerencia(adminPassword: string) {
+  const r = await query<{ id: string }>(
+    "UPDATE usuario SET password_hash = $1, token_version = token_version + 1, debe_cambiar_password = false WHERE rol = 'ADMINISTRADOR' AND estado <> 'SUSPENDIDA' RETURNING id",
+    [await hashPassword(adminPassword)]);
+  return r.length;
+}
+
 /** Los puestos simulados (…@simulado.junto.pe) no reciben contraseña: solo aportan historial, nadie entra con ellos. */
 export async function generarCredenciales({ todas = false, demo = false, archivo = "credenciales-locales.txt", adminPassword = null as string | null } = {}) {
   const usuarios = await query<{ id: string; nombre: string; email: string; rol: string; es_directiva: boolean | null }>(

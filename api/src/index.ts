@@ -1,6 +1,6 @@
 import { config } from "./config.js";
 import { crearApp } from "./app.js";
-import { generarCredenciales, protegerGerencia } from "./credenciales.js";
+import { forzarPasswordGerencia, generarCredenciales, protegerGerencia } from "./credenciales.js";
 import { pool, prepararBase } from "./db.js";
 import { migrar } from "./migrate.js";
 import { cerrarPedidosVencidos, consolidarDemanda, vencerOfertasSinRespuesta, vencerPagosPendientes } from "./services/flows.js";
@@ -13,7 +13,12 @@ if (!config.enProduccion || config.credencialesDemo) {
   const r = await generarCredenciales({ demo: config.credencialesDemo, adminPassword: config.adminPassword });
   if (r) console.log(`[auth] ${r.total} contraseñas de prueba guardadas en ${r.ruta}`);
 }
-if (config.adminPassword) {
+// Recuperación: con ADMIN_PASSWORD_FORZAR=true, la gerencia pasa a usar el valor actual de ADMIN_PASSWORD
+// aunque ya tuviera otra contraseña. Quita la variable después de entrar.
+if (config.adminPassword && process.env.ADMIN_PASSWORD_FORZAR === "true") {
+  const n = await forzarPasswordGerencia(config.adminPassword);
+  console.log(`[auth] ADMIN_PASSWORD_FORZAR: la gerencia entra con el ADMIN_PASSWORD actual (${n} cuenta). Quita la variable.`);
+} else if (config.adminPassword) {
   const n = await protegerGerencia(config.adminPassword);
   if (n) console.log(`[auth] La gerencia entra con ADMIN_PASSWORD (${n} cuenta).`);
 }
