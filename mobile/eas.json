@@ -8,15 +8,15 @@
       "distribution": "internal",
       "android": { "buildType": "apk" },
       "env": {
-        "EXPO_PUBLIC_API_URL": "https://junto-api.onrender.com/api",
-        "EXPO_PUBLIC_URL_PANEL": "https://junto-panel.onrender.com"
+        "EXPO_PUBLIC_API_URL": "https://junto-api-qcer.onrender.com/api",
+        "EXPO_PUBLIC_URL_PANEL": "https://app-junto.netlify.app"
       }
     },
     "production": {
       "android": { "buildType": "app-bundle" },
       "env": {
-        "EXPO_PUBLIC_API_URL": "https://junto-api.onrender.com/api",
-        "EXPO_PUBLIC_URL_PANEL": "https://junto-panel.onrender.com"
+        "EXPO_PUBLIC_API_URL": "https://junto-api-qcer.onrender.com/api",
+        "EXPO_PUBLIC_URL_PANEL": "https://app-junto.netlify.app"
       }
     }
   },
