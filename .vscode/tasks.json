@@ -1,0 +1,90 @@
+{
+  // Terminal → Ejecutar tarea… (o Ctrl+Shift+P → «Tasks: Run Task»).
+  // Primero «1. Instalar dependencias» (una sola vez); luego «2. Iniciar todo».
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "1. Instalar dependencias",
+      "type": "shell",
+      "command": "cd api; npm install; cd ../mobile; npm install --legacy-peer-deps; cd ../ml-service; py -3.12 -m venv .venv; .venv/Scripts/python -m pip install --upgrade pip; .venv/Scripts/python -m pip install -r requirements.txt -r proy/requirements.txt",
+      "options": { "cwd": "${workspaceFolder}", "shell": { "executable": "powershell.exe", "args": ["-NoProfile", "-Command"] } },
+      "problemMatcher": []
+    },
+    {
+      "label": "2. Iniciar todo",
+      "dependsOn": ["API (puerto 3000)", "Servicio de ML (puerto 8000)", "Panel web (puerto 8090)"],
+      "dependsOrder": "parallel",
+      "problemMatcher": []
+    },
+    {
+      "label": "API (puerto 3000)",
+      "type": "shell",
+      "command": "npm run dev",
+      "options": { "cwd": "${workspaceFolder}/api", "env": { "ACCESO_POR_PLATAFORMA": "libre" } },
+      "isBackground": true,
+      "problemMatcher": [],
+      "presentation": { "group": "servicios", "panel": "dedicated" }
+    },
+    {
+      "label": "Servicio de ML (puerto 8000)",
+      "type": "shell",
+      "command": ".venv/Scripts/python -m uvicorn app.main:app --port 8000",
+      "options": { "cwd": "${workspaceFolder}/ml-service", "shell": { "executable": "powershell.exe", "args": ["-NoProfile", "-Command"] } },
+      "isBackground": true,
+      "problemMatcher": [],
+      "presentation": { "group": "servicios", "panel": "dedicated" }
+    },
+    {
+      "label": "Panel web (puerto 8090)",
+      "type": "shell",
+      "command": "npm run web",
+      "options": { "cwd": "${workspaceFolder}/mobile" },
+      "isBackground": true,
+      "problemMatcher": [],
+      "presentation": { "group": "servicios", "panel": "dedicated" }
+    },
+    {
+      "label": "App en el celular (Expo Go)",
+      "type": "shell",
+      "command": "npm run movil",
+      "options": { "cwd": "${workspaceFolder}/mobile" },
+      "isBackground": true,
+      "problemMatcher": []
+    },
+    {
+      "label": "Entrenar el modelo del PROY",
+      "type": "shell",
+      "command": ".venv/Scripts/python proy/PROY_TD_Grupo6_ML.py",
+      "options": { "cwd": "${workspaceFolder}/ml-service", "shell": { "executable": "powershell.exe", "args": ["-NoProfile", "-Command"] } },
+      "problemMatcher": []
+    },
+    {
+      "label": "Regenerar el notebook del PROY",
+      "type": "shell",
+      "command": ".venv/Scripts/python proy/generar_notebook.py",
+      "options": { "cwd": "${workspaceFolder}/ml-service", "shell": { "executable": "powershell.exe", "args": ["-NoProfile", "-Command"] } },
+      "problemMatcher": []
+    },
+    {
+      "label": "Pruebas de la API",
+      "type": "shell",
+      "command": "npm test",
+      "options": { "cwd": "${workspaceFolder}/api" },
+      "problemMatcher": []
+    },
+    {
+      "label": "Pruebas del servicio de ML",
+      "type": "shell",
+      "command": ".venv/Scripts/python -m pytest -q",
+      "options": { "cwd": "${workspaceFolder}/ml-service", "shell": { "executable": "powershell.exe", "args": ["-NoProfile", "-Command"] } },
+      "problemMatcher": []
+    },
+    {
+      "label": "Reiniciar la base demo",
+      "type": "shell",
+      "command": "if (Test-Path .junto-db) { Remove-Item -Recurse -Force .junto-db }; 'Base demo borrada: se crea de nuevo al iniciar la API.'",
+      "options": { "cwd": "${workspaceFolder}/api", "shell": { "executable": "powershell.exe", "args": ["-NoProfile", "-Command"] } },
+      "problemMatcher": []
+    }
+  ]
+}

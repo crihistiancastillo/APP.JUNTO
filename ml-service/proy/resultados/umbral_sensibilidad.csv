@@ -1,0 +1,7 @@
+escenario,costo_cancelación_S/,costo_ajuste_S/,umbral_óptimo
+costos supuestos,25.0,10.0,0.95
+cancelación ×0.5,12.5,10.0,0.95
+cancelación ×2,50.0,10.0,0.95
+ajuste ×0.5,25.0,5.0,0.95
+ajuste ×2,25.0,20.0,0.85
+ajuste ×5 (postergar cuesta casi el descuento),25.0,50.0,0.65

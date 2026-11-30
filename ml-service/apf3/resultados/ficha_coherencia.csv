@@ -1,0 +1,16 @@
+criterio,regla,incumplimientos,resultado
+Rangos y unidades,cantidad_solicitada es un entero mayor que 0,0,cumple
+Rangos y unidades,precio_paquete mayor que 0,0,cumple
+Rangos y unidades,descuento_pct entre 0 y 40,0,cumple
+Rangos y unidades,sin fechas futuras,0,cumple
+Rangos y unidades,precio real del SISAP entre S/ 0.30 y S/ 20 por unidad,0,cumple
+Consistencia lógica y temporal,origen es real o simulado,0,cumple
+Consistencia lógica y temporal,estado_lote permitido,0,cumple
+Consistencia lógica y temporal,el registro cae en la semana de su lote (0 a 7 días),0,cumple
+Consistencia lógica y temporal,lote cancelado = sin descuento ni cobro,0,cumple
+Consistencia lógica y temporal,un puesto pide una sola vez por lote y producto,0,cumple
+Consistencia lógica y temporal,sin valores nulos en los campos del Contrato de Datos,0,cumple
+Escala del negocio,registros en 3 semanas dentro de lo previsto en APF2 (150 a 300): 228,0,cumple
+Escala del negocio,puestos distintos ≤ 60 (mercado piloto): 28,0,cumple
+Escala del negocio,"compra mensual de los puestos del Nuevo RUS dentro de su tope (S/ 5,000 cat. 1; S/ 8,000 cat. 2): máximo S/ 6,858",0,cumple
+Escala del negocio,"compra mensual por puesto ≤ S/ 15,000 (un puesto de mercado, no un mayorista): máximo S/ 7,593",0,cumple

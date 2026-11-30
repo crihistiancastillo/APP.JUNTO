@@ -1,0 +1,9 @@
+{
+  "python.defaultInterpreterPath": "${workspaceFolder}/ml-service/.venv/Scripts/python.exe",
+  "python.testing.pytestEnabled": true,
+  "python.testing.cwd": "${workspaceFolder}/ml-service",
+  "python.testing.pytestArgs": ["tests"],
+  "jupyter.notebookFileRoot": "${fileDirname}",
+  "files.exclude": { "**/__pycache__": true, "**/.junto-db": true },
+  "typescript.tsdk": "api/node_modules/typescript/lib"
+}

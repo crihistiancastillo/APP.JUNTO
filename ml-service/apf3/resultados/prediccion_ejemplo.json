@@ -1,0 +1,35 @@
+{
+  "entrada": {
+    "id_producto": "ACE-VEG-12",
+    "semana": "2026-11-09",
+    "rel_1": -0.07,
+    "rel_2": -0.026,
+    "rel_3": -0.026,
+    "tendencia": 0.04,
+    "puestos_rel": 0.014,
+    "precio_rel": 1.023,
+    "var_precio": 0.024,
+    "dias_pago": 1,
+    "dias_pago_ant": 0,
+    "feriados": 0,
+    "navidad": 0,
+    "navidad_ant": 0,
+    "patrias": 0,
+    "verano": 0,
+    "sem_sen": -0.663,
+    "sem_cos": 0.749,
+    "media_4": 47.25
+  },
+  "salida": {
+    "id_producto": "ACE-VEG-12",
+    "semana": "2026-11-09",
+    "cantidad_estimada": 49,
+    "rango": [
+      42,
+      56
+    ],
+    "descuento_esperado_pct": 4,
+    "promedio_4_semanas": 47.2
+  },
+  "modelo": "apf3-demanda-1.0"
+}

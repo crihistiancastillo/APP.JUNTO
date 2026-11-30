@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 380" font-family="Arial, sans-serif" font-size="12">
+<rect width="760" height="380" fill="#ffffff"/>
+<text x="62" y="24" font-size="15" font-weight="bold" fill="#264653">Variables que más pesan en la predicción</text>
+<text x="14" y="190.0" text-anchor="middle" fill="#333" transform="rotate(-90 14 190.0)">Aumento del MAE (paquetes)</text>
+<line x1="62" y1="310.0" x2="730" y2="310.0" stroke="#999"/>
+<rect x="79.2" y="72.5" width="61.1" height="237.5" rx="4" fill="#264653"/>
+<text x="109.7" y="66.5" text-anchor="middle" fill="#264653" font-weight="bold">0.30</text>
+<text x="109.7" y="328" text-anchor="middle" fill="#333">var</text>
+<text x="109.7" y="342" text-anchor="middle" fill="#333">precio</text>
+<rect x="174.6" y="85.6" width="61.1" height="224.4" rx="4" fill="#2a9d8f"/>
+<text x="205.1" y="79.6" text-anchor="middle" fill="#264653" font-weight="bold">0.28</text>
+<text x="205.1" y="328" text-anchor="middle" fill="#333">dias</text>
+<text x="205.1" y="342" text-anchor="middle" fill="#333">pago</text>
+<rect x="270.0" y="87.6" width="61.1" height="222.4" rx="4" fill="#2a9d8f"/>
+<text x="300.6" y="81.6" text-anchor="middle" fill="#264653" font-weight="bold">0.28</text>
+<text x="300.6" y="328" text-anchor="middle" fill="#333">dias</text>
+<text x="300.6" y="342" text-anchor="middle" fill="#333">pago</text>
+<text x="300.6" y="356" text-anchor="middle" fill="#333">ant</text>
+<rect x="365.5" y="130.4" width="61.1" height="179.6" rx="4" fill="#2a9d8f"/>
+<text x="396.0" y="124.4" text-anchor="middle" fill="#264653" font-weight="bold">0.23</text>
+<text x="396.0" y="328" text-anchor="middle" fill="#333">tendencia</text>
+<rect x="460.9" y="242.6" width="61.1" height="67.4" rx="4" fill="#2a9d8f"/>
+<text x="491.4" y="236.6" text-anchor="middle" fill="#264653" font-weight="bold">0.08</text>
+<text x="491.4" y="328" text-anchor="middle" fill="#333">feriados</text>
+<rect x="556.3" y="288.2" width="61.1" height="21.8" rx="4" fill="#2a9d8f"/>
+<text x="586.9" y="282.2" text-anchor="middle" fill="#264653" font-weight="bold">0.03</text>
+<text x="586.9" y="328" text-anchor="middle" fill="#333">sem</text>
+<text x="586.9" y="342" text-anchor="middle" fill="#333">sen</text>
+<rect x="651.7" y="296.1" width="61.1" height="13.9" rx="4" fill="#2a9d8f"/>
+<text x="682.3" y="290.1" text-anchor="middle" fill="#264653" font-weight="bold">0.02</text>
+<text x="682.3" y="328" text-anchor="middle" fill="#333">rel</text>
+<text x="682.3" y="342" text-anchor="middle" fill="#333">3</text>
+</svg>

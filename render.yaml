@@ -1,0 +1,54 @@
+# Plantilla de despliegue en Render (Blueprint). Ver docs/DESPLIEGUE.md.
+# La base de datos es PostgreSQL de Neon: la API crea el esquema sola si la base está vacía.
+# Revisa los planes y límites gratuitos de Render y Neon antes de publicar.
+services:
+  # API (Node.js). Se construye desde la raíz porque necesita la carpeta database.
+  - type: web
+    name: junto-api
+    runtime: docker
+    dockerfilePath: ./api/Dockerfile
+    dockerContext: .
+    plan: free
+    healthCheckPath: /health
+    envVars:
+      - key: DATABASE_URL          # cadena de conexión de Neon (postgresql://…?sslmode=require)
+        sync: false
+      - key: NODE_ENV
+        value: production
+      - key: SESSION_SECRET
+        generateValue: true
+      - key: ML_URL                # https://junto-ml.onrender.com (la URL pública del servicio de ML)
+        sync: false
+      - key: ML_INTERNAL_KEY       # Render la genera; junto-ml la toma de aquí (fromService)
+        generateValue: true
+      - key: CORS_ORIGINS          # la URL del panel en Netlify, p. ej. https://junto-panel.netlify.app (obligatoria: sin ella la API no arranca)
+        sync: false
+      - key: ADMIN_PASSWORD        # contraseña de la gerencia (obligatoria): Render → junto-api → Environment. Desde el panel crea las de los demás
+        generateValue: true
+      - key: ACCESO_POR_PLATAFORMA # estricto: panel solo en navegador, socios solo en la app (libre: todos en ambos, útil en la sustentación)
+        value: estricto
+      - key: DATOS_DEMO            # catálogo, sectores e historial SIMULADO y rotulado que necesita el modelo; pon "false" solo con datos reales suficientes
+        value: "true"
+      - key: DEMO_CREDENCIALES     # sin contraseñas demo: cada cuenta recibe la suya desde el panel (Socios y usuarios → Contraseña)
+        value: "false"
+      - key: PAYMENT_GATEWAY
+        value: fake
+
+  # Servicio de ML (Python + scikit-learn). No lee la base: la API le envía los datos.
+  - type: web
+    name: junto-ml
+    runtime: docker
+    dockerfilePath: ./ml-service/Dockerfile
+    dockerContext: ./ml-service
+    plan: free
+    healthCheckPath: /health
+    envVars:
+      - key: ENV
+        value: production
+      - key: ML_INTERNAL_KEY       # la misma que generó la API
+        fromService:
+          type: web
+          name: junto-api
+          envVarKey: ML_INTERNAL_KEY
+
+  # El panel web (versión web de la app) se publica en Netlify: ver netlify.toml.

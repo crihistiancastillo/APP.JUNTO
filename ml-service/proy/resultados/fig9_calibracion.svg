@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 380" font-family="Arial, sans-serif" font-size="12">
+<rect width="760" height="380" fill="#ffffff"/>
+<text x="62" y="24" font-size="15" font-weight="bold" fill="#264653">Calibración: probabilidad predicha vs. éxito observado (entrenamiento)</text>
+<line x1="62" y1="332.0" x2="610" y2="332.0" stroke="#e6e6e6"/>
+<text x="56" y="336.0" text-anchor="end" fill="#555">0.17</text>
+<line x1="62" y1="274.4" x2="610" y2="274.4" stroke="#e6e6e6"/>
+<text x="56" y="278.4" text-anchor="end" fill="#555">0.34</text>
+<line x1="62" y1="216.8" x2="610" y2="216.8" stroke="#e6e6e6"/>
+<text x="56" y="220.8" text-anchor="end" fill="#555">0.50</text>
+<line x1="62" y1="159.2" x2="610" y2="159.2" stroke="#e6e6e6"/>
+<text x="56" y="163.2" text-anchor="end" fill="#555">0.67</text>
+<line x1="62" y1="101.6" x2="610" y2="101.6" stroke="#e6e6e6"/>
+<text x="56" y="105.6" text-anchor="end" fill="#555">0.83</text>
+<line x1="62" y1="44.0" x2="610" y2="44.0" stroke="#e6e6e6"/>
+<text x="56" y="48.0" text-anchor="end" fill="#555">0.99</text>
+<text x="62.0" y="348" text-anchor="middle" fill="#555">0.17</text>
+<text x="171.6" y="348" text-anchor="middle" fill="#555">0.34</text>
+<text x="281.2" y="348" text-anchor="middle" fill="#555">0.50</text>
+<text x="390.8" y="348" text-anchor="middle" fill="#555">0.67</text>
+<text x="500.4" y="348" text-anchor="middle" fill="#555">0.83</text>
+<text x="610.0" y="348" text-anchor="middle" fill="#555">0.99</text>
+<text x="336.0" y="372" text-anchor="middle" fill="#333">Probabilidad de éxito predicha</text>
+<text x="14" y="188.0" text-anchor="middle" fill="#333" transform="rotate(-90 14 188.0)">Éxito observado</text>
+<circle cx="62.0" cy="323.9" r="3" fill="#2a9d8f" fill-opacity="0.55"/>
+<circle cx="355.1" cy="168.9" r="3" fill="#2a9d8f" fill-opacity="0.55"/>
+<circle cx="438.4" cy="85.8" r="3" fill="#2a9d8f" fill-opacity="0.55"/>
+<circle cx="518.2" cy="114.2" r="3" fill="#2a9d8f" fill-opacity="0.55"/>
+<circle cx="568.0" cy="73.9" r="3" fill="#2a9d8f" fill-opacity="0.55"/>
+<circle cx="604.2" cy="44.0" r="3" fill="#2a9d8f" fill-opacity="0.55"/>
+<circle cx="628" cy="58" r="5" fill="#2a9d8f"/><text x="640" y="63" fill="#333">Grupos de probabilidad</text>
+<line x1="62.0" y1="332.0" x2="610.0" y2="44.0" stroke="#264653" stroke-dasharray="5 4"/>
+</svg>

@@ -1,0 +1,8 @@
+Contrato de Datos de APF2,obtenido en PROY,cambio y justificación
+Variable objetivo: demanda consolidada por producto,demanda (paquetes por producto y semana),Sin cambio.
+Variable: éxito del lote (1 o 0),exito = demanda ≥ primer tramo; probabilidad P(éxito) servida al MVP,En APF3 quedó como extensión; en PROY se usa para decidir (línea d).
+Volumen esperado: 150 a 300 registros en 3 semanas,228 registros en las últimas 3 semanas completas,Dentro de lo previsto.
+Registros reales de la MiPYME (condición 5): mínimo 30,0,No alcanzado. Causa: el piloto con el puesto 102 no empezó y el cuaderno no se digitó. Evidencia: plantilla y pantalla de captura listas.
+Fuente: transacciones en PostgreSQL,npm run dataset (api) o «Descargar dataset» en el panel,Sin cambio; se suma la exportación de compras reales.
+Fuente externa real,"9,204 cotizaciones y 4,196 días de volumen (MIDAGRI-SISAP)",Actualizada y contrastada con el portal.
+Partición 70 % / 30 %,cronológica fija en 2026-02-23: 544 / 259 filas,Misma partición de APF3.

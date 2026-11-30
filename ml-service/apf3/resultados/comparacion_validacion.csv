@@ -1,0 +1,8 @@
+modelo,MAE_train,MAE_validación,hiperparámetros,brecha_%
+Línea base: pronóstico ingenuo (semana anterior),5.167279411764706,5.366994047619047,—,4.0
+Línea base: promedio de 4 semanas (regla actual del MVP),4.3239889705882355,4.525446428571429,—,5.0
+Regresión lineal regularizada (Ridge),3.0077665514985483,3.915783904935516,alpha=30,30.0
+Regresión polinómica grado 2 (Ridge),3.0857303785489623,4.268004168385485,alpha=1000,38.0
+KNN,3.171387526630537,4.073989371509898,n_neighbors=20,28.0
+Árbol de decisión,3.3537166116907415,4.375426793629703,"max_depth=4, min_samples_leaf=40",30.0
+Boosting (Gradient Boosting),2.8514794525913802,4.1230591024563035,"learning_rate=0.05, max_depth=2, min_samples_leaf=25, n_estimators=100",45.0

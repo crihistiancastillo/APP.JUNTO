@@ -1,0 +1,51 @@
+{
+  "expo": {
+    "name": "Junto",
+    "slug": "junto-mercado-colectivo",
+    "description": "Compras colectivas de la Cooperativa Junto para bodegas y puestos de mercado.",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "light",
+    "scheme": "junto",
+    "icon": "./assets/icon.png",
+    "android": {
+      "package": "pe.junto.app",
+      "versionCode": 1,
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/adaptive-icon.png",
+        "backgroundColor": "#264653"
+      },
+      "permissions": [
+        "POST_NOTIFICATIONS"
+      ]
+    },
+    "ios": {
+      "bundleIdentifier": "pe.junto.app",
+      "buildNumber": "1",
+      "supportsTablet": false,
+      "infoPlist": {
+        "ITSAppUsesNonExemptEncryption": false
+      }
+    },
+    "plugins": [
+      [
+        "expo-notifications",
+        {
+          "color": "#2a9d8f"
+        }
+      ],
+      "expo-secure-store",
+      "expo-font",
+      "expo-status-bar"
+    ],
+    "web": {
+      "bundler": "metro",
+      "output": "single",
+      "name": "Junto · Panel de la cooperativa",
+      "shortName": "Junto",
+      "favicon": "./assets/favicon.png",
+      "backgroundColor": "#fbfaf6",
+      "themeColor": "#264653"
+    }
+  }
+}

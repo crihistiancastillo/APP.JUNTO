@@ -1,0 +1,134 @@
+{
+  "fuente": "Ministerio de Desarrollo Agrario y Riego (MIDAGRI), Sistema de Abastecimiento y Precios (SISAP)",
+  "portal": "http://sistemas.midagri.gob.pe/sisap/portal2/mayorista/",
+  "consulta": {
+    "url": "http://sistemas.midagri.gob.pe/sisap/portal2/mayorista/resumenes/filtrar",
+    "metodo": "POST",
+    "periodicidad": "intervalo",
+    "variables": [
+      "precio_prom",
+      "volumen"
+    ],
+    "desde_anio": 2023,
+    "productos": [
+      {
+        "sku": "PAP-CAN-50",
+        "mercado": "15011501",
+        "codigo": "0104",
+        "variedad": "Papa Canchan"
+      },
+      {
+        "sku": "CEB-ROJ-50",
+        "mercado": "15011501",
+        "codigo": "0212",
+        "variedad": "Cebolla Cabeza Roja"
+      },
+      {
+        "sku": "NAR-VAL-25",
+        "mercado": "15011502",
+        "codigo": "0622",
+        "variedad": "Naranja Valencia"
+      },
+      {
+        "sku": "ARR-SUP-50",
+        "mercado": "15013704",
+        "codigo": "0401",
+        "variedad": "Arroz Superior"
+      },
+      {
+        "sku": "AZU-RUB-50",
+        "mercado": "15013704",
+        "codigo": "1005",
+        "variedad": "Azucar Rubia Nacional ( Granel)"
+      },
+      {
+        "sku": "ACE-VEG-12",
+        "mercado": "15013704",
+        "codigo": "1001",
+        "variedad": "Aceite Cocinero 12 X 900 Ml"
+      },
+      {
+        "sku": "LEC-EVA-24",
+        "mercado": "15013704",
+        "codigo": "1104",
+        "variedad": "Leche Ideal Azul / Calcio 400gr X 48 Latas"
+      }
+    ]
+  },
+  "descargado_en": "2026-11-28T13:16:09-05:00",
+  "script": "ml-service/apf3/descargar_precios.py",
+  "filas": 9204,
+  "sha256_csv": "b55be989f4cebaafcc95458f9fef383cb80a2393018810828a53d85bd572dfa9",
+  "por_producto": {
+    "ACE-VEG-12": {
+      "variedad_sisap": "Aceite Cocinero 12 X 900 Ml",
+      "mercado": "Mercado de Productores de Santa Anita",
+      "unidad": "litro",
+      "dias_con_precio": 1208,
+      "dias_con_volumen": 0,
+      "desde": "2023-01-02",
+      "hasta": "2026-11-27"
+    },
+    "ARR-SUP-50": {
+      "variedad_sisap": "Arroz Superior",
+      "mercado": "Mercado de Productores de Santa Anita",
+      "unidad": "kg",
+      "dias_con_precio": 1227,
+      "dias_con_volumen": 0,
+      "desde": "2023-01-02",
+      "hasta": "2026-11-27"
+    },
+    "AZU-RUB-50": {
+      "variedad_sisap": "Azucar Rubia Nacional ( Granel)",
+      "mercado": "Mercado de Productores de Santa Anita",
+      "unidad": "kg",
+      "dias_con_precio": 1278,
+      "dias_con_volumen": 0,
+      "desde": "2023-01-01",
+      "hasta": "2026-11-27"
+    },
+    "CEB-ROJ-50": {
+      "variedad_sisap": "Cebolla Cabeza Roja",
+      "mercado": "Gran Mercado Mayorista de Lima",
+      "unidad": "kg",
+      "dias_con_precio": 1426,
+      "dias_con_volumen": 1423,
+      "desde": "2023-01-01",
+      "hasta": "2026-11-28"
+    },
+    "LEC-EVA-24": {
+      "variedad_sisap": "Leche Ideal Azul / Calcio 400gr X 48 Latas",
+      "mercado": "Mercado de Productores de Santa Anita",
+      "unidad": "lata",
+      "dias_con_precio": 1211,
+      "dias_con_volumen": 252,
+      "desde": "2023-01-01",
+      "hasta": "2026-11-27"
+    },
+    "NAR-VAL-25": {
+      "variedad_sisap": "Naranja Valencia",
+      "mercado": "Mercado Mayorista N.º 2 de Frutas",
+      "unidad": "kg",
+      "dias_con_precio": 1428,
+      "dias_con_volumen": 1428,
+      "desde": "2023-01-01",
+      "hasta": "2026-11-28"
+    },
+    "PAP-CAN-50": {
+      "variedad_sisap": "Papa Canchan",
+      "mercado": "Gran Mercado Mayorista de Lima",
+      "unidad": "kg",
+      "dias_con_precio": 1426,
+      "dias_con_volumen": 1093,
+      "desde": "2023-01-01",
+      "hasta": "2026-11-28"
+    }
+  },
+  "contraste_con_copia_anterior": {
+    "fechas_comparadas": 9085,
+    "coinciden": 9085,
+    "difieren": 0,
+    "solo_en_copia_anterior": 0,
+    "nuevas_en_el_portal": 119
+  }
+}

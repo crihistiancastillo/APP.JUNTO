@@ -1,0 +1,4 @@
+regla,lotes,abiertos_y_cancelados (FP),alertas_innecesarias (FN),cancelaciones_evitadas (VN),abiertos_con_éxito (VP),cancelados_%,costo_S/
+Abrir siempre (regla actual del MVP),259,18,0,0,241,6.95,2344.63
+Abrir si el promedio de 4 semanas ≥ primer tramo,259,17,6,1,235,6.56,2248.95
+Modelo PROY: abrir si P(éxito) ≥ 0.95,259,1,73,17,168,0.39,966.13

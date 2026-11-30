@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 380" font-family="Arial, sans-serif" font-size="12">
+<rect width="760" height="380" fill="#ffffff"/>
+<text x="62" y="24" font-size="15" font-weight="bold" fill="#264653">Costo de los errores según el umbral (validación cruzada, entrenamiento)</text>
+<line x1="62" y1="332.0" x2="610" y2="332.0" stroke="#e6e6e6"/>
+<text x="56" y="336.0" text-anchor="end" fill="#555">0</text>
+<line x1="62" y1="274.4" x2="610" y2="274.4" stroke="#e6e6e6"/>
+<text x="56" y="278.4" text-anchor="end" fill="#555">3,262</text>
+<line x1="62" y1="216.8" x2="610" y2="216.8" stroke="#e6e6e6"/>
+<text x="56" y="220.8" text-anchor="end" fill="#555">6,525</text>
+<line x1="62" y1="159.2" x2="610" y2="159.2" stroke="#e6e6e6"/>
+<text x="56" y="163.2" text-anchor="end" fill="#555">9,787</text>
+<line x1="62" y1="101.6" x2="610" y2="101.6" stroke="#e6e6e6"/>
+<text x="56" y="105.6" text-anchor="end" fill="#555">13,049</text>
+<line x1="62" y1="44.0" x2="610" y2="44.0" stroke="#e6e6e6"/>
+<text x="56" y="48.0" text-anchor="end" fill="#555">16,312</text>
+<text x="62.0" y="348" text-anchor="middle" fill="#555">0.05</text>
+<text x="171.6" y="348" text-anchor="middle" fill="#555">0.24</text>
+<text x="281.2" y="348" text-anchor="middle" fill="#555">0.43</text>
+<text x="390.8" y="348" text-anchor="middle" fill="#555">0.61</text>
+<text x="500.4" y="348" text-anchor="middle" fill="#555">0.80</text>
+<text x="610.0" y="348" text-anchor="middle" fill="#555">0.99</text>
+<text x="336.0" y="372" text-anchor="middle" fill="#333">Umbral de probabilidad</text>
+<text x="14" y="188.0" text-anchor="middle" fill="#333" transform="rotate(-90 14 188.0)">Costo total (S/)</text>
+<polyline points="62.0,117.4 91.1,137.2 120.3,146.3 149.4,167.2 178.6,179.9 207.7,194.5 236.9,201.2 266.0,203.0 295.2,227.1 324.3,233.0 353.5,237.3 382.6,253.9 411.8,264.7 440.9,268.4 470.1,268.5 499.2,274.3 528.4,280.1 557.5,281.5 586.7,284.0 598.3,280.3 610.0,271.9" fill="none" stroke="#2a9d8f" stroke-width="2"/>
+<rect x="622" y="52" width="12" height="12" fill="#2a9d8f"/><text x="640" y="63" fill="#333">Con el modelo</text>
+<polyline points="62.0,65.3 91.1,65.3 120.3,65.3 149.4,65.3 178.6,65.3 207.7,65.3 236.9,65.3 266.0,65.3 295.2,65.3 324.3,65.3 353.5,65.3 382.6,65.3 411.8,65.3 440.9,65.3 470.1,65.3 499.2,65.3 528.4,65.3 557.5,65.3 586.7,65.3 598.3,65.3 610.0,65.3" fill="none" stroke="#e76f51" stroke-width="2"/>
+<rect x="622" y="72" width="12" height="12" fill="#e76f51"/><text x="640" y="83" fill="#333">Abrir siempre (hoy)</text>
+</svg>

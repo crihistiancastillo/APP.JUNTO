@@ -1,0 +1,15 @@
+node_modules/
+dist/
+.expo/
+__pycache__/
+*.pyc
+.env
+google-services.json
+GoogleService-Info.plist
+firebase-service-account*.json
+.junto-db/
+credenciales-demo.txt
+credenciales-locales.txt
+.venv/
+venv/
+*.log

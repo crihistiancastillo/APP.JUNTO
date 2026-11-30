@@ -1,0 +1,9 @@
+modelo,MAE_validación,MAE,RMSE,R2,MAPE_%,WAPE_%,hiperparámetros
+"Línea base: Dummy (media del entrenamiento, scikit-learn)",9.777,10.9095,13.4262,-0.4895,35.9975,35.1437,strategy=mean
+Línea base: pronóstico ingenuo (semana anterior),5.3911,6.668,8.388,0.4186,23.7393,21.4801,—
+Línea base: promedio de 4 semanas (regla que usa hoy la directiva),4.551,4.9054,6.1017,0.6924,18.6538,15.8022,—
+APF3 entregado: Ridge alpha=30 (métricas reportadas),3.92,4.1951,5.4188,0.7564,16.5705,13.5224,alpha=30
+"APF3 corregido: Ridge (limpieza sin fuga, misma partición) ← PROY final",3.9375,4.185,5.4038,0.7587,16.5583,13.4814,alpha=100
+PROY (a): + volumen real ingresado al mercado (SISAP),3.9474,4.196,5.4255,0.7568,16.5849,13.517,alpha=100
+PROY (b): Ridge con búsqueda ampliada,3.9156,4.196,5.4285,0.7565,16.5735,13.5171,alpha=46.416
+PROY (c): HistGradientBoosting,4.2024,4.3447,5.6383,0.7373,16.8571,13.9961,"l2_regularization=1.0, learning_rate=0.03, max_depth=2, max_iter=200, min_samples_leaf=20"

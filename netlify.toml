@@ -1,0 +1,20 @@
+# Panel web de Junto (versión web de la app Expo) en Netlify.
+# La API y el servicio de ML se despliegan en Render (render.yaml) y la base en Neon.
+#
+# En Netlify → Site configuration → Environment variables, define ANTES de compilar:
+#   EXPO_PUBLIC_API_URL = https://junto-api.onrender.com/api   (la URL real de tu API en Render)
+# Se incrusta al compilar: si la cambias, vuelve a desplegar (Deploys → Trigger deploy).
+
+[build]
+  base = "mobile"
+  command = "npm install --legacy-peer-deps && npx expo export --platform web"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "22"
+
+# Aplicación de una sola página: toda ruta la resuelve index.html.
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200

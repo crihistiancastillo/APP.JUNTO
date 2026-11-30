@@ -1,0 +1,32 @@
+criterio,regla,incumplimientos,resultado
+1. Escala del negocio,registros en 3 semanas dentro de lo previsto en APF2 (150 a 300): 228,0,cumple
+1. Escala del negocio,puestos distintos ≤ 60 (mercado piloto): 28,0,cumple
+1. Escala del negocio,"compra mensual de los puestos del Nuevo RUS dentro de su tope (S/ 5,000 cat. 1; S/ 8,000 cat. 2): máximo S/ 6,858",0,cumple
+1. Escala del negocio,"compra mensual por puesto ≤ S/ 15,000 (un puesto de mercado, no un mayorista): máximo S/ 7,593",0,cumple
+2. Rangos y unidades,cantidad_solicitada es un entero mayor que 0,0,cumple
+2. Rangos y unidades,precio_paquete mayor que 0,0,cumple
+2. Rangos y unidades,descuento_pct entre 0 y 40,0,cumple
+2. Rangos y unidades,sin fechas futuras,0,cumple
+2. Rangos y unidades,"precio real del SISAP entre S/ 0.30 y S/ 20 por kg, litro o lata",0,cumple
+2. Rangos y unidades,volumen real del SISAP no negativo (toneladas),0,cumple
+2. Rangos y unidades,precio pagado / (precio real SISAP × contenido del paquete) entre 0.60 y 1.05: observado 0.70 a 1.00,0,cumple
+3. Consistencia lógica y temporal,estado_lote permitido,0,cumple
+3. Consistencia lógica y temporal,el registro cae en la semana de su lote (0 a 7 días),0,cumple
+3. Consistencia lógica y temporal,lote cancelado = sin descuento ni cobro,0,cumple
+3. Consistencia lógica y temporal,un puesto pide una sola vez por lote y producto,0,cumple
+3. Consistencia lógica y temporal,"lote exitoso ⇔ volumen consolidado ≥ primer tramo (regla del MVP), en 864 lotes",0,cumple
+3. Consistencia lógica y temporal,"descuento de cada compra entregada = tramo del volumen consolidado, en 5642 registros",0,cumple
+4. Relaciones plausibles,"frescos: si el precio real sube 10 %, la demanda baja (pendiente -0.38; aceptado entre −1.5 y 0)",0,cumple
+4. Relaciones plausibles,misma dirección que los datos REALES: volumen real del mercado vs. precio real (pendiente -0.10),0,cumple
+4. Relaciones plausibles,abarrotes: semana de pago con más demanda (+21%; aceptado entre 0 % y +50 %),0,cumple
+4. Relaciones plausibles,abarrotes: campaña navideña con más demanda (+33%; aceptado entre 0 % y +80 %),0,cumple
+5. Señal ni nula ni perfecta,R² fuera de muestra (validación cruzada) entre 0.20 y 0.98: 0.77,0,cumple
+5. Señal ni nula ni perfecta,el modelo mejora a la regla actual en validación (MAE 3.94 vs. 4.55),0,cumple
+6. Coherencia con el Contrato de Datos,las 17 columnas del Contrato de Datos están en el dataset,0,cumple
+6. Coherencia con el Contrato de Datos,"sin nulos en id_pedido, id_comerciante, id_producto, cantidad, fecha y estado",0,cumple
+6. Coherencia con el Contrato de Datos,tramos de descuento del modelo = tramos del catálogo del MVP (02_seed_demo.sql),0,cumple
+6. Coherencia con el Contrato de Datos,partición del contrato (≈70/30): prueba = 32% (aceptado 25 % a 35 %),0,cumple
+7. Mezcla real + simulado,toda fila rotulada: origen es real o simulado,0,cumple
+7. Mezcla real + simulado,"parte real trazable a su fuente: 9,204 cotizaciones con fuente MIDAGRI-SISAP y origen real",0,cumple
+7. Mezcla real + simulado,"la parte real coincide con el portal oficial: 9,085 de 9,085 cotizaciones",0,cumple
+7. Mezcla real + simulado,compras reales de la MiPYME ≥ 30 (mínimo de la consigna): 0,1,declarado

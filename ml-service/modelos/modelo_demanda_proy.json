@@ -1,0 +1,177 @@
+{
+  "version": "proy-demanda-2.0",
+  "version_completa": "proy-demanda-2.0+d9de8a153fd7",
+  "sha256": "d9de8a153fd71ac4fc7760251f3f915ffabda966964cbd548ff0695d47607051",
+  "fecha": "2026-11-28",
+  "modelo": "APF3 corregido: Ridge (limpieza sin fuga, misma partición)",
+  "umbral_por_defecto": 0.95,
+  "metricas_prueba": {
+    "MAE": 4.185,
+    "RMSE": 5.4038,
+    "R2": 0.7587,
+    "MAPE_%": 16.5583,
+    "WAPE_%": 13.4814
+  },
+  "linea_base": {
+    "ingenuo_MAE": 6.668,
+    "promedio_4_MAE": 4.9054
+  },
+  "entrenado_hasta": "2026-11-02",
+  "sklearn": "1.6.1",
+  "costos_supuestos_S/": {
+    "cancelacion": 25.0,
+    "ajuste": 10.0
+  },
+  "esquema": {
+    "entrada": {
+      "type": "object",
+      "required": [
+        "historial",
+        "precios",
+        "semana"
+      ],
+      "properties": {
+        "historial": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "id_producto",
+              "semana",
+              "demanda"
+            ],
+            "properties": {
+              "id_producto": {
+                "type": "string"
+              },
+              "semana": {
+                "type": "string",
+                "format": "date",
+                "description": "lunes"
+              },
+              "demanda": {
+                "type": "number",
+                "minimum": 0,
+                "description": "paquetes pedidos en la semana"
+              },
+              "puestos": {
+                "type": "number",
+                "minimum": 0
+              }
+            }
+          }
+        },
+        "precios": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "id_producto",
+              "semana",
+              "precio"
+            ],
+            "properties": {
+              "id_producto": {
+                "type": "string"
+              },
+              "semana": {
+                "type": "string",
+                "format": "date"
+              },
+              "precio": {
+                "type": "number",
+                "exclusiveMinimum": 0,
+                "description": "S/ por kg, litro o lata (MIDAGRI-SISAP)"
+              },
+              "volumen": {
+                "type": [
+                  "number",
+                  "null"
+                ],
+                "minimum": 0
+              }
+            }
+          }
+        },
+        "semana": {
+          "type": "string",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+        },
+        "umbral": {
+          "type": "number",
+          "minimum": 0.05,
+          "maximum": 0.95
+        }
+      }
+    },
+    "salida_por_producto": {
+      "type": "object",
+      "properties": {
+        "id_producto": {
+          "type": "string"
+        },
+        "semana": {
+          "type": "string"
+        },
+        "cantidad_estimada": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "rango": {
+          "type": "array",
+          "items": {
+            "type": "integer"
+          },
+          "description": "P10 a P90"
+        },
+        "prob_exito": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1,
+          "description": "P(demanda consolidada ≥ primer tramo)"
+        },
+        "tramos": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "cantidad_minima": {
+                "type": "integer"
+              },
+              "descuento_pct": {
+                "type": "number"
+              },
+              "probabilidad": {
+                "type": "number"
+              }
+            }
+          }
+        },
+        "descuento_esperado_pct": {
+          "type": "number"
+        },
+        "decision": {
+          "enum": [
+            "ABRIR",
+            "AJUSTAR"
+          ]
+        },
+        "umbral": {
+          "type": "number"
+        },
+        "fuera_de_rango": {
+          "type": "boolean"
+        },
+        "motivos_fuera_de_rango": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "promedio_4_semanas": {
+          "type": "number"
+        }
+      }
+    }
+  }
+}

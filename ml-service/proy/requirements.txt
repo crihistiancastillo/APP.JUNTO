@@ -1,0 +1,9 @@
+# PROY · Grupo 6 · dependencias exactas del script y del notebook (Python 3.12)
+pandas==2.2.3
+numpy==2.2.1
+scikit-learn==1.6.1
+joblib==1.4.2
+# Solo para ejecutar el notebook PROY_TD_Grupo6_codigo.ipynb fuera de Colab/Jupyter:
+nbformat==5.10.4
+nbclient==0.10.2
+ipykernel==6.29.5

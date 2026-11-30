@@ -1,0 +1,32 @@
+{
+  "version": "apf3-demanda-1.0",
+  "modelo": "Regresión lineal regularizada (Ridge)",
+  "filas": 803,
+  "semanas": 121,
+  "train": 544,
+  "test": 259,
+  "corte_prueba": "2026-02-23",
+  "metricas_prueba": {
+    "MAE": 4.1951,
+    "RMSE": 5.4188,
+    "R2": 0.7564,
+    "MAPE_%": 16.5705,
+    "WAPE_%": 13.5224
+  },
+  "linea_base": {
+    "ingenuo_MAE": 6.6293,
+    "promedio_4_MAE": 4.8851
+  },
+  "acierto_tramo_%": 87.6,
+  "acierto_tramo_ingenuo_%": 83.0,
+  "meta_MAPE_%": 20.0,
+  "registros_reales": 0,
+  "registros_simulados": 7028,
+  "cotizaciones_reales": 9085,
+  "limpieza": {
+    "filas_iniciales": 7045,
+    "filas_finales": 7028,
+    "atipicos_recortados": 25,
+    "semana_en_curso_excluida": "2026-11-09"
+  }
+}

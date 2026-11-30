@@ -1,0 +1,247 @@
+﻿
+==============================================================================
+PASO 1 · CARGA DE DATOS (real y simulado, rotulados)
+==============================================================================
+Transacciones del MVP: 7,045 filas, 28 puestos, 7 productos, semanas del 2024-05-13 al 2026-11-09
+Origen de las transacciones: {'simulado': 7045}
+Precios y volúmenes REALES (MIDAGRI-SISAP): 9,204 cotizaciones diarias, del 2023-01-01 al 2026-11-28; 4,196 días con volumen ingresado al mercado
+Procedencia: descargado el 2026-11-28T13:16:09-05:00 con ml-service/apf3/descargar_precios.py (SHA-256 b55be989f4ce…). Contraste con el portal: 9085 de 9085 cotizaciones coinciden.
+Compras reales de la MiPYME: 0 (validación: 0; entrenamiento: 0). Mínimo de la consigna: 30.
+
+==============================================================================
+PASO 2 · LIMPIEZA (corregida: sin información del período de prueba)
+==============================================================================
+{'filas_iniciales': 7045, 'filas_finales': 7028, 'atipicos_recortados_entrenamiento': 0, 'recortes_que_hacia_apf3': 25, 'de_ellos_en_prueba': 14, 'semana_en_curso_excluida': '2026-11-09'}
+Topes por producto (paquetes por registro, calculados solo con entrenamiento): {'ACE-VEG-12': 12, 'ARR-SUP-50': 12, 'AZU-RUB-50': 8, 'CEB-ROJ-50': 12, 'LEC-EVA-24': 14, 'NAR-VAL-25': 20, 'PAP-CAN-50': 24}
+APF3 recortaba 25 cantidades con un tope que incluía la prueba; 14 eran del período de prueba. Ahora la prueba queda intacta.
+
+==============================================================================
+PASO 3 · UNIDAD DE OBSERVACIÓN (producto × semana), VARIABLES Y PARTICIÓN
+==============================================================================
+Dataset de modelado: 803 filas (producto × semana), 121 semanas; objetivo «demanda» en paquetes.
+Partición FIJA (la misma de APF3): entrenamiento 544 filas hasta 2026-02-16, prueba 259 filas desde 2026-02-23 (32% del total).
+Éxito del lote (demanda consolidada ≥ primer tramo): 73.1% en todo el período, 63.6% en entrenamiento y 93.1% en prueba (la cooperativa crece: hay desbalance).
+Sin fuga: toda variable usa semanas anteriores; imputación, escalado y one-hot van dentro del Pipeline; el estado del lote, el descuento y los pagos no entran al modelo.
+
+==============================================================================
+PASO 4 · FICHA DE COHERENCIA (los 7 criterios de APF3 4.2, re-ejecutados en código)
+==============================================================================
+                              criterio                                                                                                             regla  incumplimientos resultado
+                 1. Escala del negocio                                             registros en 3 semanas dentro de lo previsto en APF2 (150 a 300): 228                0    cumple
+                 1. Escala del negocio                                                                       puestos distintos ≤ 60 (mercado piloto): 28                0    cumple
+                 1. Escala del negocio compra mensual de los puestos del Nuevo RUS dentro de su tope (S/ 5,000 cat. 1; S/ 8,000 cat. 2): máximo S/ 6,858                0    cumple
+                 1. Escala del negocio                    compra mensual por puesto ≤ S/ 15,000 (un puesto de mercado, no un mayorista): máximo S/ 7,593                0    cumple
+                  2. Rangos y unidades                                                                      cantidad_solicitada es un entero mayor que 0                0    cumple
+                  2. Rangos y unidades                                                                                        precio_paquete mayor que 0                0    cumple
+                  2. Rangos y unidades                                                                                        descuento_pct entre 0 y 40                0    cumple
+                  2. Rangos y unidades                                                                                                sin fechas futuras                0    cumple
+                  2. Rangos y unidades                                                  precio real del SISAP entre S/ 0.30 y S/ 20 por kg, litro o lata                0    cumple
+                  2. Rangos y unidades                                                                    volumen real del SISAP no negativo (toneladas)                0    cumple
+                  2. Rangos y unidades              precio pagado / (precio real SISAP × contenido del paquete) entre 0.60 y 1.05: observado 0.70 a 1.00                0    cumple
+     3. Consistencia lógica y temporal                                                                                             estado_lote permitido                0    cumple
+     3. Consistencia lógica y temporal                                                              el registro cae en la semana de su lote (0 a 7 días)                0    cumple
+     3. Consistencia lógica y temporal                                                                           lote cancelado = sin descuento ni cobro                0    cumple
+     3. Consistencia lógica y temporal                                                                   un puesto pide una sola vez por lote y producto                0    cumple
+     3. Consistencia lógica y temporal                                   lote exitoso ⇔ volumen consolidado ≥ primer tramo (regla del MVP), en 864 lotes                0    cumple
+     3. Consistencia lógica y temporal                             descuento de cada compra entregada = tramo del volumen consolidado, en 5642 registros                0    cumple
+              4. Relaciones plausibles                  frescos: si el precio real sube 10 %, la demanda baja (pendiente -0.38; aceptado entre −1.5 y 0)                0    cumple
+              4. Relaciones plausibles                  misma dirección que los datos REALES: volumen real del mercado vs. precio real (pendiente -0.10)                0    cumple
+              4. Relaciones plausibles                                      abarrotes: semana de pago con más demanda (+21%; aceptado entre 0 % y +50 %)                0    cumple
+              4. Relaciones plausibles                                    abarrotes: campaña navideña con más demanda (+33%; aceptado entre 0 % y +80 %)                0    cumple
+6. Coherencia con el Contrato de Datos                                                         las 17 columnas del Contrato de Datos están en el dataset                0    cumple
+6. Coherencia con el Contrato de Datos                                     sin nulos en id_pedido, id_comerciante, id_producto, cantidad, fecha y estado                0    cumple
+6. Coherencia con el Contrato de Datos                                   tramos de descuento del modelo = tramos del catálogo del MVP (02_seed_demo.sql)                0    cumple
+6. Coherencia con el Contrato de Datos                                              partición del contrato (≈70/30): prueba = 32% (aceptado 25 % a 35 %)                0    cumple
+             7. Mezcla real + simulado                                                                     toda fila rotulada: origen es real o simulado                0    cumple
+             7. Mezcla real + simulado                        parte real trazable a su fuente: 9,204 cotizaciones con fuente MIDAGRI-SISAP y origen real                0    cumple
+             7. Mezcla real + simulado                                         la parte real coincide con el portal oficial: 9,085 de 9,085 cotizaciones                0    cumple
+             7. Mezcla real + simulado                                                       compras reales de la MiPYME ≥ 30 (mínimo de la consigna): 0                1 declarado
+
+Resultado «declarado»: la falta de compras reales de la MiPYME se declara en la tabla de trazabilidad; no se oculta.
+
+==============================================================================
+PASO 5 · ANÁLISIS EXPLORATORIO
+==============================================================================
+Figura 1. La demanda crece con los puestos asociados (de 76 a 214 paquetes por semana): partición cronológica y variables de tendencia.
+Figura 2. Precio real +10 % → demanda -3.8 % en frescos. En los datos reales del mercado mayorista, el volumen ingresado responde al precio con pendiente -0.10 (misma dirección).
+Figura 3. Abarrotes: +20 puntos en semanas de pago y +43 en la campaña navideña.
+Figura 4. Los precios reales de papa y cebolla varían mucho más que los de abarrotes.
+
+==============================================================================
+PASO 6 · LÍNEA BASE EXPLÍCITA Y MODELO DE APF3 CORREGIDO (Paso 2a)
+==============================================================================
+Línea base: Dummy (media del entrenamiento, scikit-learn): MAE de validación 9.777 paquetes
+Línea base: pronóstico ingenuo (semana anterior): MAE de validación 5.391 paquetes
+Línea base: promedio de 4 semanas (regla que usa hoy la directiva): MAE de validación 4.551 paquetes
+APF3 corregido: Ridge (limpieza sin fuga, misma partición): MAE de validación 3.937 (entrenamiento 3.115) con {'modelo__alpha': 100}
+
+Ficha de coherencia por criterio:
+criterio
+1. Escala del negocio                        cumple
+2. Rangos y unidades                         cumple
+3. Consistencia lógica y temporal            cumple
+4. Relaciones plausibles                     cumple
+5. Señal ni nula ni perfecta                 cumple
+6. Coherencia con el Contrato de Datos       cumple
+7. Mezcla real + simulado                 declarado
+
+==============================================================================
+PASO 7 · CICLO DE MEJORA SOBRE EL MODELO CORREGIDO (Paso 2b)
+==============================================================================
+Requisito de entrada: la ficha cumple los 7 criterios (verificado en el paso 6).
+PROY (a): + volumen real ingresado al mercado (SISAP): MAE de validación 3.947 (entrenamiento 3.114) con {'modelo__alpha': 100}
+PROY (b): Ridge con búsqueda ampliada: MAE de validación 3.916 (entrenamiento 3.045) con {'modelo__alpha': 46.416}
+PROY (c): HistGradientBoosting: MAE de validación 4.202 (entrenamiento 2.731) con {'modelo__l2_regularization': 1.0, 'modelo__learning_rate': 0.03, 'modelo__max_depth': 2, 'modelo__max_iter': 200, 'modelo__min_samples_leaf': 20}
+
+Mejor candidato en validación: PROY (b): Ridge con búsqueda ampliada (+0.6% frente al APF3 corregido).
+Regla de parsimonia declarada: un modelo nuevo reemplaza al corregido solo si baja el MAE de validación ≥ 2%. Regresor elegido: APF3 corregido: Ridge (limpieza sin fuga, misma partición).
+Decisión: se conserva el regresor corregido. Las variables y algoritmos nuevos no bajan el error lo suficiente con estos datos; la mejora del PROY está en usar su distribución de errores para decidir (línea d).
+
+==============================================================================
+PASO 8 · LÍNEA (d): PROBABILIDAD DE ÉXITO DEL LOTE Y UMBRAL SEGÚN EL COSTO DE LOS ERRORES
+==============================================================================
+Distribución de errores fuera de muestra: 420 residuos (validación cruzada cronológica, solo entrenamiento).
+Calibración en entrenamiento (probabilidad predicha vs. éxito observado):
+          bin   n  prob_media  exito_observado
+(-0.001, 0.5] 122       0.174            0.197
+   (0.5, 0.7]  47       0.613            0.638
+   (0.7, 0.8]  24       0.737            0.875
+   (0.8, 0.9]  34       0.857            0.794
+  (0.9, 0.95]  22       0.931            0.909
+  (0.95, 1.0] 171       0.985            0.994
+Brier (entrenamiento, fuera de muestra): 0.097
+
+Costos supuestos: lote cancelado S/ 25 + descuento que se habría salvado; ajuste S/ 10.
+Umbral óptimo en entrenamiento: 0.95 (costo S/ 2,718 vs. S/ 15,103 abriendo siempre).
+Sensibilidad del umbral a los costos supuestos:
+                                     escenario  costo_cancelación_S/  costo_ajuste_S/  umbral_óptimo
+                              costos supuestos                  25.0             10.0           0.95
+                              cancelación ×0.5                  12.5             10.0           0.95
+                                cancelación ×2                  50.0             10.0           0.95
+                                   ajuste ×0.5                  25.0              5.0           0.95
+                                     ajuste ×2                  25.0             20.0           0.85
+ajuste ×5 (postergar cuesta casi el descuento)                  25.0             50.0           0.65
+El umbral queda configurable en el MVP (panel de la gerencia); este es el valor por defecto.
+
+==============================================================================
+PASO 9 · EVALUACIÓN EN PRUEBA (una sola vez) Y COMPARACIÓN APF3 → PROY
+==============================================================================
+                                                                 modelo  MAE_validación    MAE   RMSE     R2  MAPE_%  WAPE_%
+              Línea base: Dummy (media del entrenamiento, scikit-learn)           9.777 10.909 13.426 -0.490  35.998  35.144
+                       Línea base: pronóstico ingenuo (semana anterior)           5.391  6.668  8.388  0.419  23.739  21.480
+     Línea base: promedio de 4 semanas (regla que usa hoy la directiva)           4.551  4.905  6.102  0.692  18.654  15.802
+                   APF3 entregado: Ridge alpha=30 (métricas reportadas)           3.920  4.195  5.419  0.756  16.570  13.522
+APF3 corregido: Ridge (limpieza sin fuga, misma partición) ← PROY final           3.937  4.185  5.404  0.759  16.558  13.481
+                  PROY (a): + volumen real ingresado al mercado (SISAP)           3.947  4.196  5.425  0.757  16.585  13.517
+                                  PROY (b): Ridge con búsqueda ampliada           3.916  4.196  5.428  0.757  16.574  13.517
+                                         PROY (c): HistGradientBoosting           4.202  4.345  5.638  0.737  16.857  13.996
+
+Intervalos de confianza del 95 % (bootstrap de semanas, 2,000 réplicas):
+  MAE: 4.18 paquetes [3.76; 4.64]
+  MAE_regla_actual: 4.91 paquetes [4.44; 5.40]
+  mejora_vs_regla_paquetes: 0.72 paquetes [0.35; 1.12]
+  → La mejora frente a la regla actual es estadísticamente distinta de cero.
+
+Decisión de abrir el lote en prueba (supuestos de costo del paso 8):
+                                           regla  lotes  abiertos_y_cancelados (FP)  alertas_innecesarias (FN)  cancelaciones_evitadas (VN)  abiertos_con_éxito (VP)  cancelados_%  costo_S/
+            Abrir siempre (regla actual del MVP)    259                          18                          0                            0                      241           6.9    2344.6
+Abrir si el promedio de 4 semanas ≥ primer tramo    259                          17                          6                            1                      235           6.6    2249.0
+           Modelo PROY: abrir si P(éxito) ≥ 0.95    259                           1                         73                           17                      168           0.4     966.1
+AUC de P(éxito) en prueba: 0.914 | Brier: 0.053 | fracasos en prueba: 18 de 259 (clase minoritaria)
+Ahorro frente a «abrir siempre» en 37 semanas de prueba: S/ 1,379 [IC 95 %: 407; 2,502] (≈ S/ 161 al mes). Es una ESTIMACIÓN con datos simulados y costos supuestos.
+
+Por producto:
+               MAE  RMSE    R2  MAPE_%  WAPE_%
+id_producto                                  
+ACE-VEG-12   4.74  5.80  0.11   11.12   10.84
+ARR-SUP-50   4.62  6.41  0.02   13.48   11.68
+AZU-RUB-50   2.96  3.71  0.21   14.66   13.91
+CEB-ROJ-50   4.20  5.38 -0.05   16.89   16.25
+LEC-EVA-24   3.70  4.46  0.23    9.92    9.67
+NAR-VAL-25   4.18  5.60  0.05   33.33   24.42
+PAP-CAN-50   4.88  5.97  0.41   16.50   15.56
+
+==============================================================================
+PASO 10 · REGISTROS REALES DE LA MIPYME (condición 5): CASO POR CASO
+==============================================================================
+0 compras reales de la MiPYME de las 30 exigidas. Causa: el MVP aún no opera con el puesto 102 y su cuaderno no se había digitado. Se declara en la tabla de trazabilidad (Indicador 2: nivel Bueno como máximo).
+Cómo se completa: el socio registra sus compras en la app (Ventas → «Registrar compra de mi cuaderno») o se llena apf3/datos/registros_reales_mipyme.csv; al volver a ejecutar este script, la tabla caso por caso sale sola.
+
+==============================================================================
+PASO 11 · VALIDACIÓN EXTERNA: EL MISMO MÉTODO SOBRE DEMANDA REAL
+==============================================================================
+La retroalimentación de APF3 advirtió que con datos simulados el error mide cuánto conoce el grupo su propio generador. Por eso se aplica el mismo método (variables, Ridge, validación cruzada y partición en la misma fecha) a una serie de demanda 100 % REAL: el volumen promedio diario que ingresó al mercado mayorista de Lima (SISAP) de papa, cebolla y naranja.
+Serie real: 579 filas producto × semana (468 entrenamiento / 111 prueba), toneladas por día.
+                         modelo   MAE  RMSE   R2  MAPE_%  WAPE_% mejora_vs_promedio4_IC95
+             Pronóstico ingenuo 46.42 83.56 0.89   27.71   16.15                         
+          Promedio de 4 semanas 33.75 58.50 0.95   22.83   11.74                         
+Mismo método (Ridge, alpha=100) 32.76 54.63 0.95   20.75   11.40       0.99 [-3.10; 5.41]
+Lectura: con demanda real el método queda apenas por delante de la regla del promedio de 4 semanas, pero el intervalo incluye el cero: no se puede afirmar que mejore. La ganancia vista con datos simulados no está garantizada en la realidad; por eso el MVP guarda cada predicción, la compara con la regla cada semana y alerta a la gerencia si el modelo es peor 3 semanas seguidas, para volver a la regla (modo respaldo) y reentrenar.
+
+==============================================================================
+PASO 12 · INTERPRETACIÓN PARA LA MIPYME
+==============================================================================
+Importancia por permutación (cuánto empeora el MAE, en paquetes, si se desordena la variable):
+var_precio       0.30
+dias_pago        0.28
+dias_pago_ant    0.28
+tendencia        0.23
+feriados         0.08
+sem_sen          0.03
+rel_3            0.02
+verano           0.02
+
+Para la directiva: el modelo se equivoca en promedio 4.2 paquetes por producto y semana (S/ 310 de mercadería); la regla del promedio de 4 semanas, 4.9 (S/ 376).
+Qué puede hacer: estimar la demanda de la próxima semana, su rango y la probabilidad de que la compra no se cancele. Qué no puede hacer: adivinar un puesto nuevo grande o una promoción, ni reemplazar la decisión de la directiva.
+
+==============================================================================
+PASO 13 · MODELO SERVIDO: EXPORTACIÓN, VERSIÓN, ESQUEMA JSON Y REGISTRO NUEVO
+==============================================================================
+Modelo guardado en modelos\modelo_demanda_proy.joblib (12 KB) · versión proy-demanda-2.0+d9de8a153fd7
+Ficha con esquema JSON de entrada y salida: modelos\modelo_demanda_proy.json
+Predicción para la semana del 2026-11-09 (registro nuevo, fuera del dataset):
+id_producto     semana  cantidad_estimada    rango  prob_exito  descuento_esperado_pct decision  umbral  fuera_de_rango  promedio_4_semanas
+ ACE-VEG-12 2026-11-09                 49 [36, 61]       0.994                    4.33    ABRIR    0.95           False                47.5
+ ARR-SUP-50 2026-11-09                 40 [29, 50]       0.991                    6.58    ABRIR    0.95           False                38.0
+ AZU-RUB-50 2026-11-09                 21 [15, 27]       0.642                    3.90  AJUSTAR    0.95           False                19.8
+ CEB-ROJ-50 2026-11-09                 24 [17, 30]       0.972                   14.72    ABRIR    0.95           False                21.8
+ LEC-EVA-24 2026-11-09                 44 [33, 55]       0.950                    7.64    ABRIR    0.95           False                42.0
+ NAR-VAL-25 2026-11-09                 18 [13, 23]       0.982                   12.00    ABRIR    0.95           False                17.2
+ PAP-CAN-50 2026-11-09                 25 [18, 32]       0.994                   14.20    ABRIR    0.95           False                30.2
+
+==============================================================================
+PASO 14 · TABLAS PARA EL INFORME (corrección de APF3, trazabilidad, resumen)
+==============================================================================
+Tabla de corrección de APF3 (tabla_correccion_apf3.csv):
+  · No hay intervalo de confianza del MAE sobre las 259 filas de prueba
+      → Bootstrap de semanas completas (2,000 réplicas) para el MAE, la regla actual y la diferencia
+      evidencia: MAE 4.18 [IC 95 %: 3.76; 4.64]; mejora vs. regla 0.72 [0.35; 1.12] paquetes · paso 9
+  · La regla del MVP ya cumplía la meta de 20 %; la ganancia incremental en dinero no se midió
+      → Meta reformulada como indicador de negocio: % de lotes cancelados y costo en soles, con la línea (d) de umbral por costo
+      evidencia: Ahorro estimado S/ 1,379 [IC 95 %: 407; 2,502] en prueba · decision_prueba.csv
+  · Validez externa pendiente: el MAPE mide cuánto conoce el grupo su propio generador
+      → El mismo método se aplicó a una serie de demanda 100 % real (volumen del mercado mayorista, SISAP)
+      evidencia: MAE método 32.76 vs. promedio de 4 semanas 33.75 t/día; mejora IC 95 % [-3.10; 5.41] · validacion_externa_volumen_real.csv
+  · registros_reales_mipyme.csv vacío (0 transacciones reales)
+      → Ruta completa para datos reales: captura en la app (origen = real), plantilla, reserva de las 30 primeras y validación caso por caso
+      evidencia: 0 de 30 registros reales: declarado en trazabilidad · paso 10
+  · No se contrastaron las cotizaciones con el portal SISAP en línea; no consta cómo se descargaron
+      → descargar_precios.py guarda la procedencia (fecha, consulta, SHA-256) y contrasta con la copia anterior
+      evidencia: 9085 de 9085 cotizaciones coinciden con el portal; descarga del 2026-11-28 · precios_mayoristas_lima.meta.json
+  · Falta requirements.txt y 8 de 22 celdas del notebook sin salida
+      → proy/requirements.txt con versiones exactas y notebook ejecutado de inicio a fin con todas sus salidas
+      evidencia: proy/requirements.txt · PROY_TD_Grupo6_codigo.ipynb
+  · La integración no es auditable: sin URL pública de la API ni código del MVP
+      → Repositorio completo con ml-service y api; endpoint /demanda/evaluar-meta y registro consultable de cada predicción
+      evidencia: Modelo proy-demanda-2.0+d9de8a153fd7; tabla prediccion_log; render.yaml
+  · Fuga leve no señalada: el tope de atípicos se calculaba con todo el dataset y recortaba valores del período de prueba
+      → Tope robusto calculado solo con entrenamiento, máx(Q3 + 3·IQR, 2 × P99), aplicado solo a entrenamiento; la prueba queda como se registró
+      evidencia: APF3 recortaba 25 valores (14 en prueba); ahora 0 en entrenamiento y 0 en prueba · paso 2
+  · La ficha de coherencia verificaba en código 3 de los 7 criterios
+      → Los 7 criterios se ejecutan en código; se agregan reglas contra datos reales (precio SISAP, volumen) y contra el MVP
+      evidencia: 31 reglas, 30 cumplen, 1 declarada · ficha_coherencia.csv
+  · Incoherencia entre la simulación y el MVP: la simulación cancela el lote bajo el primer tramo; la API lo consolidaba con 0 %
+      → La API cancela el lote que no llega al primer tramo (con 0 % de descuento y 2 % de aporte, el socio pagaría más)
+      evidencia: api/src/services/flows.ts y su prueba; regla 3 de la ficha
+
+Listo. Resultados en proy\resultados; modelo en modelos\modelo_demanda_proy.joblib.

@@ -1,0 +1,4 @@
+modelo,MAE,RMSE,R2,MAPE_%,WAPE_%,mejora_vs_promedio4_IC95
+Pronóstico ingenuo,46.416,83.555,0.889,27.712,16.15,
+Promedio de 4 semanas,33.751,58.499,0.945,22.83,11.743,
+"Mismo método (Ridge, alpha=100)",32.759,54.625,0.952,20.754,11.398,0.99 [-3.10; 5.41]

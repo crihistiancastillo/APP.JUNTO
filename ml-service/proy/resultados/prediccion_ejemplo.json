@@ -1,0 +1,53 @@
+{
+  "entrada": {
+    "id_producto": "ACE-VEG-12",
+    "semana": "2026-11-09",
+    "rel_1": -0.075,
+    "rel_2": -0.031,
+    "rel_3": -0.031,
+    "tendencia": 0.039,
+    "puestos_rel": 0.014,
+    "precio_rel": 1.023,
+    "var_precio": 0.024,
+    "dias_pago": 1,
+    "dias_pago_ant": 0,
+    "feriados": 0,
+    "navidad": 0,
+    "navidad_ant": 0,
+    "patrias": 0,
+    "verano": 0,
+    "sem_sen": -0.663,
+    "sem_cos": 0.749,
+    "media_4": 47.5
+  },
+  "salida": {
+    "id_producto": "ACE-VEG-12",
+    "semana": "2026-11-09",
+    "cantidad_estimada": 49,
+    "rango": [
+      36,
+      61
+    ],
+    "prob_exito": 0.994,
+    "tramos": [
+      {
+        "cantidad_minima": 20,
+        "descuento_pct": 4,
+        "probabilidad": 0.994
+      },
+      {
+        "cantidad_minima": 60,
+        "descuento_pct": 7,
+        "probabilidad": 0.118
+      }
+    ],
+    "descuento_esperado_pct": 4.33,
+    "decision": "ABRIR",
+    "umbral": 0.95,
+    "fuera_de_rango": false,
+    "motivos_fuera_de_rango": [],
+    "promedio_4_semanas": 47.5,
+    "base_log": 3.91617
+  },
+  "modelo": "proy-demanda-2.0+d9de8a153fd7"
+}

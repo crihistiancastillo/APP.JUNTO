@@ -1,0 +1,26 @@
+{
+  "cli": {
+    "version": ">= 16.0.0",
+    "appVersionSource": "local"
+  },
+  "build": {
+    "preview": {
+      "distribution": "internal",
+      "android": { "buildType": "apk" },
+      "env": {
+        "EXPO_PUBLIC_API_URL": "https://junto-api.onrender.com/api",
+        "EXPO_PUBLIC_URL_PANEL": "https://junto-panel.onrender.com"
+      }
+    },
+    "production": {
+      "android": { "buildType": "app-bundle" },
+      "env": {
+        "EXPO_PUBLIC_API_URL": "https://junto-api.onrender.com/api",
+        "EXPO_PUBLIC_URL_PANEL": "https://junto-panel.onrender.com"
+      }
+    }
+  },
+  "submit": {
+    "production": {}
+  }
+}

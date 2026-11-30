@@ -1,0 +1,135 @@
+{
+  "version": "proy-demanda-2.0+d9de8a153fd7",
+  "modelo": "APF3 corregido: Ridge (limpieza sin fuga, misma partición)",
+  "filas": 803,
+  "train": 544,
+  "test": 259,
+  "corte_prueba": "2026-02-23",
+  "metricas_prueba": {
+    "MAE": 4.185,
+    "RMSE": 5.4038,
+    "R2": 0.7587,
+    "MAPE_%": 16.5583,
+    "WAPE_%": 13.4814
+  },
+  "apf3_reportado": {
+    "MAE": 4.1951,
+    "RMSE": 5.4188,
+    "R2": 0.7564,
+    "MAPE_%": 16.5705,
+    "WAPE_%": 13.5224
+  },
+  "apf3_corregido": {
+    "MAE": 4.185,
+    "RMSE": 5.4038,
+    "R2": 0.7587,
+    "MAPE_%": 16.5583,
+    "WAPE_%": 13.4814
+  },
+  "intervalos_95": {
+    "MAE": [
+      4.185,
+      3.756,
+      4.637
+    ],
+    "MAE_regla_actual": [
+      4.905,
+      4.441,
+      5.403
+    ],
+    "mejora_vs_regla_paquetes": [
+      0.72,
+      0.348,
+      1.121
+    ],
+    "ahorro_S/": [
+      1378.502,
+      407.43,
+      2501.623
+    ]
+  },
+  "umbral": 0.95,
+  "auc_prueba": 0.914,
+  "decision_prueba": [
+    {
+      "regla": "Abrir siempre (regla actual del MVP)",
+      "lotes": 259,
+      "abiertos_y_cancelados (FP)": 18,
+      "alertas_innecesarias (FN)": 0,
+      "cancelaciones_evitadas (VN)": 0,
+      "abiertos_con_éxito (VP)": 241,
+      "cancelados_%": 6.95,
+      "costo_S/": 2344.63
+    },
+    {
+      "regla": "Abrir si el promedio de 4 semanas ≥ primer tramo",
+      "lotes": 259,
+      "abiertos_y_cancelados (FP)": 17,
+      "alertas_innecesarias (FN)": 6,
+      "cancelaciones_evitadas (VN)": 1,
+      "abiertos_con_éxito (VP)": 235,
+      "cancelados_%": 6.56,
+      "costo_S/": 2248.95
+    },
+    {
+      "regla": "Modelo PROY: abrir si P(éxito) ≥ 0.95",
+      "lotes": 259,
+      "abiertos_y_cancelados (FP)": 1,
+      "alertas_innecesarias (FN)": 73,
+      "cancelaciones_evitadas (VN)": 17,
+      "abiertos_con_éxito (VP)": 168,
+      "cancelados_%": 0.39,
+      "costo_S/": 966.13
+    }
+  ],
+  "validacion_externa": [
+    {
+      "modelo": "Pronóstico ingenuo",
+      "MAE": 46.416,
+      "RMSE": 83.555,
+      "R2": 0.889,
+      "MAPE_%": 27.712,
+      "WAPE_%": 16.15,
+      "mejora_vs_promedio4_IC95": ""
+    },
+    {
+      "modelo": "Promedio de 4 semanas",
+      "MAE": 33.751,
+      "RMSE": 58.499,
+      "R2": 0.945,
+      "MAPE_%": 22.83,
+      "WAPE_%": 11.743,
+      "mejora_vs_promedio4_IC95": ""
+    },
+    {
+      "modelo": "Mismo método (Ridge, alpha=100)",
+      "MAE": 32.759,
+      "RMSE": 54.625,
+      "R2": 0.952,
+      "MAPE_%": 20.754,
+      "WAPE_%": 11.398,
+      "mejora_vs_promedio4_IC95": "0.99 [-3.10; 5.41]"
+    }
+  ],
+  "registros_reales": 0,
+  "cotizaciones_reales": 9204,
+  "contraste_sisap": {
+    "fechas_comparadas": 9085,
+    "coinciden": 9085,
+    "difieren": 0,
+    "solo_en_copia_anterior": 0,
+    "nuevas_en_el_portal": 119
+  },
+  "limpieza": {
+    "filas_iniciales": 7045,
+    "filas_finales": 7028,
+    "atipicos_recortados_entrenamiento": 0,
+    "recortes_que_hacia_apf3": 25,
+    "de_ellos_en_prueba": 14,
+    "semana_en_curso_excluida": "2026-11-09"
+  },
+  "error_en_soles": {
+    "error_modelo_S/": 310.4,
+    "error_regla_S/": 375.8
+  }
+}
