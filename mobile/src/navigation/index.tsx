@@ -2,10 +2,9 @@ import { createBottomTabNavigator } from "@react-navigation/bottom-tabs";
 import { NavigationContainer, DefaultTheme } from "@react-navigation/native";
 import { createNativeStackNavigator } from "@react-navigation/native-stack";
 import type { ComponentType } from "react";
-import { Platform } from "react-native";
 import { Icon, Loading, type IconName } from "../components/ui";
 import { useAuth } from "../context/AuthContext";
-import { useEscritorio } from "../platform";
+import { esPanelWeb, useEscritorio } from "../platform";
 import { colors, fonts } from "../theme";
 import { ModelScreen } from "../screens/admin/ModelScreen";
 import { PanelScreen } from "../screens/admin/PanelScreen";
@@ -37,7 +36,8 @@ import { ProductEditScreen } from "../screens/supplier/ProductEditScreen";
 import { SupplierOrderScreen } from "../screens/supplier/SupplierOrderScreen";
 
 const Stack = createNativeStackNavigator();
-const esWeb = Platform.OS === "web";
+// Solo el panel en un ordenador salta la bienvenida; en el navegador del celular se ve como la app.
+const esWeb = esPanelWeb;
 const Tab = createBottomTabNavigator();
 
 type TabDef = { name: string; label: string; icon: IconName; component: ComponentType<any> };

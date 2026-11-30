@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useState } from "react";
 import Constants from "expo-constants";
 import { Platform } from "react-native";
-import { descargarArchivo } from "../platform";
+import { descargarArchivo, esPanelWeb } from "../platform";
 
 /**
  * Dirección de la API:
@@ -48,7 +48,7 @@ export class ApiError extends Error {
 }
 
 /** La API decide qué cuentas se usan en el navegador (administrador) y cuáles en la app (socios y mayoristas). */
-export const CLIENTE = Platform.OS === "web" ? "web" : "app";
+export const CLIENTE = esPanelWeb ? "web" : "app";
 
 export async function api<T = any>(path: string, init: { method?: string; body?: unknown; token?: string } = {}): Promise<T> {
   const token = init.token ?? (await tokenProvider());

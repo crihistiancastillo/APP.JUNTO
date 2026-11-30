@@ -6,12 +6,13 @@ import type { Cooperativa } from "../../api/types";
 import { Button, Card, Checkbox, Field, Icon, PasswordField, s } from "../../components/ui";
 import { useAuth } from "../../context/AuthContext";
 import { emailValido } from "../../logic/cuentas";
-import { useEscritorio } from "../../platform";
+import { esPanelWeb, useEscritorio } from "../../platform";
 import { colors, fonts } from "../../theme";
 import { Aviso, Logo, PieSeguridad } from "./AuthLayout";
 import { FOTO_MERCADO } from "./WelcomeScreen";
 
-const esWeb = Platform.OS === "web";
+// «Web» aquí es el panel en un ordenador; en el navegador del celular la pantalla se comporta como la app.
+const esWeb = esPanelWeb;
 /** Enlaces de descarga de la app y del panel web (se configuran al publicar). */
 const URL_ANDROID = process.env.EXPO_PUBLIC_URL_ANDROID;
 const URL_IOS = process.env.EXPO_PUBLIC_URL_IOS;
@@ -31,7 +32,7 @@ function OtraPlataforma({ mensaje }: { mensaje: string }) {
         {esWeb && URL_IOS && <Button title="Descargar para iPhone" icon="download" small variant="secondary" onPress={() => Linking.openURL(URL_IOS)} />}
         {!esWeb && URL_PANEL && <Button title="Abrir el panel" icon="external-link" small onPress={() => Linking.openURL(URL_PANEL)} />}
       </View>
-      {esWeb && !URL_ANDROID && !URL_IOS && <Text style={[s.small, { marginTop: 8 }]}>Pide el enlace de descarga a la gerencia de la cooperativa.</Text>}
+      {esWeb && !URL_ANDROID && !URL_IOS && <Text style={[s.small, { marginTop: 8 }]}>Abre esta misma dirección desde el navegador de tu celular.</Text>}
     </Card>
   );
 }

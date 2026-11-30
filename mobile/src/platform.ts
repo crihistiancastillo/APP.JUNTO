@@ -4,6 +4,11 @@ import { Alert as AlertNativo, Platform, useWindowDimensions, type AlertButton }
 
 const esWeb = Platform.OS === "web";
 
+/** La versión web abierta desde el navegador de un celular cuenta como «app»: ahí entran socios, directivas y mayoristas. */
+export const esCelularWeb = esWeb && typeof navigator !== "undefined" && /Android|iPhone|iPod|Mobile/i.test(navigator.userAgent ?? "");
+/** El panel de la gerencia: la versión web en un ordenador. */
+export const esPanelWeb = esWeb && !esCelularWeb;
+
 /** Alert.alert de react-native no hace nada en la web: ahí se usan los diálogos del navegador. */
 export const Alert = {
   alert(titulo: string, mensaje?: string, botones?: AlertButton[]) {
